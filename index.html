@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ёлка предсказаний 2027 от Martusya ✨</title>
+  <style>
+    /* =====================================================================
+       ПОЛНОСТЬЮ АВТОНОМНЫЕ СТИЛИ (БЕЗ TAILWIND CDN И GOOGLE FONTS)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 86% 18%, rgba(251, 146, 60, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 50% 82%, rgba(244, 114, 182, 0.13) 0%, transparent 52%),
+        linear-gradient(180deg, #050914 0%, #0b1328 50%, #04060d 100%);
+      color: #f8fafc;
+      margin: 0;
+      padding: 0 0 88px 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button, a, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Текстовый логотип MARTUSYA в стиле Огонь и Лёд */
+    .martusya-logo {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: linear-gradient(95deg, #e0f2fe 0%, #7dd3fc 28%, #fde68a 58%, #fb923c 82%, #f9a8d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.22em;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.22));
+      font-size: 1.125rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    @media (min-width: 640px) {
+      .martusya-logo { font-size: 1.25rem; }
+    }
+
+    /* Матовое стекло с лёгким неоновым кантом */
+    .glass {
+      background: rgba(10, 17, 34, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(11, 19, 39, 0.96), rgba(24, 14, 34, 0.95));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(253, 230, 138, 0.24);
+      box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.72),
+        0 0 38px rgba(56, 189, 248, 0.18),
+        0 0 28px rgba(249, 115, 22, 0.14);
+    }
+
+    /* Фоновый canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Главный контейнер */
+    .app-main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+    }
+    @media (min-width: 640px) {
+      .app-main { padding: 16px 12px; }
+    }
+
+    /* Шапка */
+    .app-header {
+      border-radius: 24px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .header-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .crown-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #fcd34d;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.75));
+    }
+    .app-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      color: rgba(186, 230, 253, 0.9);
+      margin: 4px 0 0 0;
+    }
+    @media (min-width: 640px) {
+      .app-subtitle { font-size: 12px; }
+    }
+
+    .share-btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(186, 230, 253, 0.2);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .share-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .share-btn:active { transform: scale(0.95); }
+    .share-icon {
+      width: 14px;
+      height: 14px;
+      color: #fcd34d;
+    }
+
+    /* Сцена с ёлкой */
+    .tree-section {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+      min-height: 390px;
+    }
+    .tree-hint {
+      font-size: 11px;
+      color: rgba(203, 213, 225, 0.9);
+      margin: 0 0 4px 0;
+      text-align: center;
+    }
+    #treeStage {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tree-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(45deg, rgba(14, 165, 233, 0.2), rgba(251, 113, 133, 0.1), rgba(245, 158, 11, 0.2));
+      filter: blur(48px);
+      -webkit-filter: blur(48px);
+      pointer-events: none;
+    }
+    #treeSvg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 22px 42px rgba(0, 0, 0, 0.7));
+    }
+    #ornamentsLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: auto;
+    }
+
+    /* Нижняя панель */
+    .app-footer {
+      border-radius: 24px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-fire-ice {
+      background: linear-gradient(135deg, #fde047 0%, #fb923c 36%, #f472b6 68%, #38bdf8 100%);
+      background-size: 180% 180%;
+      color: #020617;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+    }
+    .btn-fire-ice:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    }
+    .btn-fire-ice:active {
+      transform: scale(0.96);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .ctrl-btn:active { transform: scale(0.95); }
+    .ctrl-btn-sub {
+      font-size: 10px;
+      color: #7dd3fc;
+      font-weight: 600;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ctrl-btn-amber {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(252, 211, 77, 0.25);
+      color: #fde68a;
+    }
+    .ctrl-btn-amber:hover { background: rgba(251, 191, 36, 0.25); }
+    .ctrl-btn-amber .ctrl-btn-sub { color: rgba(254, 243, 199, 0.8); }
+
+    /* Анимации игрушек */
+    @keyframes popIn {
+      0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0; }
+      72% { transform: translate(-50%, -50%) scale(1.16) rotate(5deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes sway {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+      50% { transform: translate(-50%, -50%) rotate(3deg); }
+    }
+    @keyframes pulsePrediction {
+      0%, 100% {
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(253, 224, 71, 0.5));
+      }
+      50% {
+        filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.9));
+      }
+    }
+
+    .ornament-item {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      user-select: none;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, sway 4.4s ease-in-out infinite 0.5s;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+      transition: filter 0.2s ease, transform 0.15s ease;
+      z-index: 20;
+      touch-action: manipulation;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      outline: none;
+    }
+    .ornament-prediction {
+      animation:
+        popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        sway 4.4s ease-in-out infinite 0.5s,
+        pulsePrediction 3.2s ease-in-out infinite;
+    }
+    .ornament-item:active {
+      transform: translate(-50%, -50%) scale(1.24);
+      filter: drop-shadow(0 0 20px rgba(255, 230, 150, 0.95));
+    }
+
+    .pred-num-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    /* Гирлянда */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.84); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+    .garland-bulb {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: twinkle 2.1s ease-in-out infinite;
+    }
+
+    /* Сияние звезды */
+    @keyframes starGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.85)) drop-shadow(0 0 28px rgba(56, 189, 248, 0.48));
+      }
+      50% {
+        filter: drop-shadow(0 0 24px rgba(253, 224, 71, 1)) drop-shadow(0 0 42px rgba(249, 115, 22, 0.8));
+      }
+    }
+    .tree-star {
+      animation: starGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.is-open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      max-height: 92dvh;
+      overflow-y: auto;
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .modal-box-center {
+      align-items: center;
+      text-align: center;
+    }
+    .modal-box-sm {
+      max-width: 340px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #e2e8f0;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .modal-close-inline {
+      position: static;
+      flex-shrink: 0;
+    }
+
+    .pred-icon-wrap {
+      position: relative;
+      margin-top: 4px;
+    }
+    .icon-box-lg {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.45));
+    }
+    .icon-box-md {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #predNumBadge {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(45deg, #38bdf8, #fcd34d);
+      color: #020617;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .pred-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #7dd3fc;
+    }
+    #predText {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.55;
+      margin: 8px 4px 0 4px;
+    }
+    @media (min-width: 640px) {
+      #predText { font-size: 15px; }
+    }
+    .lyric-box {
+      width: 100%;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(253, 230, 138, 0.15);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #predLyric {
+      font-size: 12px;
+      font-style: italic;
+      color: #fde68a;
+      line-height: 1.4;
+    }
+    .track-pill {
+      display: inline-flex;
+      align-self: center;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      font-size: 11px;
+      font-weight: 600;
+      color: #bae6fd;
+    }
+    .btn-listen {
+      padding: 12px 16px;
+    }
+    .btn-story {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(217, 70, 239, 0.25), rgba(244, 63, 94, 0.25), rgba(245, 158, 11, 0.25));
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-story:hover {
+      background: linear-gradient(90deg, rgba(217, 70, 239, 0.4), rgba(244, 63, 94, 0.4), rgba(245, 158, 11, 0.4));
+    }
+    .btn-story:active { transform: scale(0.95); }
+
+    .btn-secondary {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-secondary:active { transform: scale(0.95); }
+
+    /* Модалка добавления шара */
+    .add-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .add-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .add-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+    .add-subtitle {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin: 2px 0 0 0;
+    }
+    .palette-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    #palette {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .palette-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .palette-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .palette-btn.is-active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #7dd3fc;
+      transform: scale(1.05);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .form-label {
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #ffffff;
+      outline: none;
+    }
+    .form-input::placeholder { color: #64748b; }
+    .form-input:focus { border-color: #38bdf8; }
+    textarea.form-input { resize: none; }
+
+    .modal-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .btn-cancel {
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .btn-cancel:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-danger {
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(244, 63, 94, 0.2);
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fecdd3;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.35); }
+    .btn-neutral {
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-neutral:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .view-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #fcd34d;
+    }
+    #viewWish {
+      font-size: 16px;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.5;
+      padding: 0 4px;
+    }
+    #viewAuthor {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7dd3fc;
+    }
+
+    /* Тост */
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: none;
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      border-color: rgba(125, 211, 252, 0.4);
+      white-space: nowrap;
+    }
+    #toast.is-visible {
+      display: block;
+      animation: toastIn 0.25s ease forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, -14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновый снегопад -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Мобильный контейнер -->
+  <main class="app-main">
+
+    <!-- Шапка с логотипом MARTUSYA -->
+    <header class="glass app-header">
+      <div class="header-left">
+        <div class="logo-row">
+          <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 6.2L21 9l-5 4.4L17.6 20 12 16.4 6.4 20 8 13.4 3 9l6.6-.8L12 2z"/>
+          </svg>
+          <span class="martusya-logo">MARTUSYA</span>
+        </div>
+        <h1 class="app-subtitle">Ёлка предсказаний 2027 ✨</h1>
+      </div>
+
+      <button id="shareBtn" type="button" class="share-btn" aria-label="Скопировать ссылку">
+        <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        <span>Ссылка</span>
+      </button>
+    </header>
+
+    <!-- Сцена с ёлкой -->
+    <section class="tree-section">
+      <p class="tree-hint">Нажми на любой светящийся шар (1–10) или повесь свой</p>
+
+      <!-- Контейнер ёлки и шаров -->
+      <div id="treeStage">
+        <div class="tree-glow"></div>
+
+        <!-- SVG-ёлка -->
+        <svg id="treeSvg" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#3b2314"/>
+              <stop offset="50%" stop-color="#6b3e23"/>
+              <stop offset="100%" stop-color="#2c190e"/>
+            </linearGradient>
+            <linearGradient id="leafDark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d5f4a"/>
+              <stop offset="100%" stop-color="#052a26"/>
+            </linearGradient>
+            <linearGradient id="leafMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#117c60"/>
+              <stop offset="100%" stop-color="#073f34"/>
+            </linearGradient>
+            <linearGradient id="leafLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1ba37f"/>
+              <stop offset="100%" stop-color="#0a5844"/>
+            </linearGradient>
+            <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="50%" stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#f97316"/>
+            </linearGradient>
+            <radialGradient id="snowGround" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(186,230,253,0.36)"/>
+              <stop offset="60%" stop-color="rgba(148,163,184,0.12)"/>
+              <stop offset="100%" stop-color="rgba(148,163,184,0)"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Снег под ёлкой -->
+          <ellipse cx="180" cy="446" rx="148" ry="22" fill="url(#snowGround)" />
+          <!-- Ствол -->
+          <path d="M160 398 L200 398 L208 446 C208 450 152 450 152 446 Z" fill="url(#trunkGrad)" />
+          <!-- Ярусы ели -->
+          <path d="M180 265 C135 315 70 368 38 398 C72 406 105 395 130 404 C155 412 205 412 230 404 C255 395 288 406 322 398 C290 368 225 315 180 265 Z" fill="url(#leafDark)" />
+          <path d="M180 205 C140 250 85 300 56 332 C88 339 118 330 142 338 C162 344 198 344 218 338 C242 330 272 339 304 332 C275 300 220 250 180 205 Z" fill="url(#leafMid)" />
+          <path d="M180 145 C146 186 102 234 78 265 C106 271 130 263 150 270 C166 275 194 275 210 270 C230 263 254 271 282 265 C258 234 214 186 180 145 Z" fill="url(#leafDark)" />
+          <path d="M180 94 C152 128 118 168 98 198 C122 203 142 197 158 202 C170 206 190 206 202 202 C218 197 238 203 262 198 C242 168 208 128 180 94 Z" fill="url(#leafMid)" />
+          <path d="M180 48 C158 80 135 112 120 138 C138 143 155 138 168 142 C176 144 184 144 192 142 C205 138 222 143 240 138 C225 112 202 80 180 48 Z" fill="url(#leafLight)" />
+
+          <!-- Провода гирлянды -->
+          <g id="garlandWires" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" fill="none" stroke-linecap="round">
+            <path d="M138 126 Q180 146 222 126" />
+            <path d="M114 188 Q180 214 246 188" />
+            <path d="M90 256 Q180 288 270 256" />
+            <path d="M68 326 Q180 364 292 326" />
+            <path d="M52 390 Q180 426 308 390" />
+          </g>
+
+          <!-- Лампочки гирлянды -->
+          <g id="garlandBulbs"></g>
+
+          <!-- Звезда на макушке -->
+          <g class="tree-star" transform="translate(180, 44)">
+            <polygon points="0,-24 6.8,-8.5 23,-7 10.5,4 14.2,20 0,11.2 -14.2,20 -10.5,4 -23,-7 -6.8,-8.5" fill="url(#starGrad)" stroke="#fef9c3" stroke-width="1.2" stroke-linejoin="round" />
+          </g>
+        </svg>
+
+        <!-- Слой с шарами -->
+        <div id="ornamentsLayer"></div>
+      </div>
+    </section>
+
+    <!-- Нижняя панель управления -->
+    <footer class="glass app-footer">
+      <button id="randomPredictionBtn" type="button" class="btn-fire-ice">
+        <span>🔮</span>
+        <span>Случайное предсказание</span>
+      </button>
+
+      <div class="footer-grid">
+        <button id="garlandBtn" type="button" class="ctrl-btn">
+          <span>💡 Гирлянда</span>
+          <span id="garlandText" class="ctrl-btn-sub">Огонь и лёд</span>
+        </button>
+        <button id="snowBtn" type="button" class="ctrl-btn">
+          <span>❄️ Снег</span>
+          <span id="snowText" class="ctrl-btn-sub">Вкл</span>
+        </button>
+        <button id="openAddModalBtn" type="button" class="ctrl-btn ctrl-btn-amber">
+          <span>🎄 Свой шар</span>
+          <span class="ctrl-btn-sub">Повесить</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Модальное окно: ПРЕДСКАЗАНИЕ 2027 ОТ MARTUSYA -->
+  <div id="predictionModal" class="modal-overlay">
+    <div class="glass-card modal-box modal-box-center no-scrollbar">
+      <button id="closePredictionModal" type="button" class="modal-close" aria-label="Закрыть">✕</button>
+
+      <div class="pred-icon-wrap">
+        <div id="predIcon" class="icon-box-lg"></div>
+        <span id="predNumBadge">1</span>
+      </div>
+
+      <div>
+        <div class="pred-kicker">Martusya • Предсказание на 2027</div>
+        <p id="predText"></p>
+      </div>
+
+      <div class="lyric-box">
+        <div id="predLyric"></div>
+        <div class="track-pill">
+          <span>🎵</span>
+          <span id="predTrack"></span>
+        </div>
+      </div>
+
+      <a id="predListenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-fire-ice btn-listen">
+        <span>🎧</span>
+        <span id="predListenLabel">Послушать трек</span>
+      </a>
+
+      <button id="shareStoryBtn" type="button" class="btn-story">
+        <span>📸</span>
+        <span>Поделиться в Stories</span>
+      </button>
+
+      <button id="copyPredictionBtn" type="button" class="btn-secondary">
+        <span>📋</span>
+        <span>Скопировать текст</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Повесить свой шар -->
+  <div id="addModal" class="modal-overlay">
+    <div class="glass-card modal-box">
+      <div class="add-header">
+        <div class="add-header-left">
+          <div id="modalPreviewIcon" class="icon-box-md"></div>
+          <div>
+            <h2 class="add-title">Повесить свой шар</h2>
+            <p class="add-subtitle">Загадай желание на 2027 год</p>
+          </div>
+        </div>
+        <button id="closeAddModal" type="button" class="modal-close modal-close-inline">✕</button>
+      </div>
+
+      <div>
+        <div class="palette-label">Цвет игрушки:</div>
+        <div id="palette" class="no-scrollbar"></div>
+      </div>
+
+      <div class="form-fields">
+        <label class="form-label">
+          Ваше имя
+          <input id="authorInput" type="text" maxlength="28" placeholder="Например: Алина" class="form-input" />
+        </label>
+        <label class="form-label">
+          Желание на 2027 год
+          <textarea id="wishInput" rows="3" maxlength="140" placeholder="Пусть 2027 год принесёт счастье и яркие моменты!" class="form-input"></textarea>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelAddBtn" type="button" class="btn-cancel">Отмена</button>
+        <button id="confirmAddBtn" type="button" class="btn-fire-ice">Повесить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: просмотр своего шара -->
+  <div id="viewModal" class="modal-overlay">
+    <div class="glass-card modal-box modal-box-center modal-box-sm">
+      <div id="viewIcon" class="icon-box-lg"></div>
+      <div class="view-kicker">Твоё желание на 2027</div>
+      <div id="viewWish"></div>
+      <div id="viewAuthor"></div>
+      <div class="modal-actions">
+        <button id="deleteOrnamentBtn" type="button" class="btn-danger">Снять шар</button>
+        <button id="closeViewModal" type="button" class="btn-neutral">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тост-уведомление -->
+  <div id="toast" class="glass"></div>
+
+  <script>
+    const TRACK_LINKS = {
+      'Огонь и лёд': 'https://creatormusic.ru/release/martusya-ogon-i-led',
+      'ТОКИ': 'https://creatormusic.ru/release/martusya-toki',
+      'Танцуй!': 'https://creatormusic.ru/release/martusya-tantsuy',
+      'Единое целое': 'https://creatormusic.ru/release/martusya-edinoe-tseloe',
+      'Как здорово жить': 'https://creatormusic.ru/release/martusya-kak-zdorovo-zhit'
+    };
+
+    const PREDICTIONS = [
+      {
+        num: 1,
+        id: 'pred-1',
+        type: 'ice',
+        x: 50,
+        y: 25,
+        track: 'Огонь и лёд',
+        text: 'В 2027 году ты смело пойдёшь ва-банк — и сорвёшь главный куш. Время отбросить сомнения и открыть сердце тому, что по-настоящему зажигает.',
+        lyric: 'Я делаю ставку и ставлю… Зеро! Cold queen! Hot heart! — и больше нет границ!'
+      },
+      {
+        num: 2,
+        id: 'pred-2',
+        type: 'gold',
+        x: 40,
+        y: 36,
+        track: 'Огонь и лёд',
+        text: 'Тебя ждёт встреча или событие, от которого захватит дух. В этом году правила пишешь только ты.',
+        lyric: 'Пусть весь мир подождёт — нам не нужен никто, мы с тобой, как актеры немого кино!'
+      },
+      {
+        num: 3,
+        id: 'pred-3',
+        type: 'neon',
+        x: 59,
+        y: 38,
+        track: 'ТОКИ',
+        text: '2027 год принесёт мощный заряд химии и драйва — от идей и людей, с которыми мурашки по коже.',
+        lyric: 'Ток до мурашек пробивает нас! Никаких правил, тормозов и границ!'
+      },
+      {
+        num: 4,
+        id: 'pred-4',
+        type: 'red',
+        x: 34,
+        y: 49,
+        track: 'ТОКИ',
+        text: 'Не бойся ярких эмоций и смелых решений — именно они выведут тебя на новый уровень.',
+        lyric: 'Ты мой хаос, я твой закон! Ставим всё с тобой на кон!'
+      },
+      {
+        num: 5,
+        id: 'pred-5',
+        type: 'pink',
+        x: 51,
+        y: 50,
+        track: 'Танцуй!',
+        text: 'В 2027-м твоя энергия станет магнитом. Год пройдёт под знаком свободы, движения и ярких побед.',
+        lyric: 'Никаких правил, никаких «потом» — сегодня нам можно всё!'
+      },
+      {
+        num: 6,
+        id: 'pred-6',
+        type: 'purple',
+        x: 66,
+        y: 52,
+        track: 'Танцуй!',
+        text: '2027-й — твой год для масштабных побед и смелых выходов из тени. Лови волну и забирай всё лучшее без лишних сомнений!',
+        lyric: 'Новый уровень, новый полёт — мы превращаем мгновение в шоу!'
+      },
+      {
+        num: 7,
+        id: 'pred-7',
+        type: 'silver',
+        x: 29,
+        y: 63,
+        track: 'Единое целое',
+        text: 'В 2027 году рядом будут по-настоящему родные люди, с которыми спокойно и тепло даже в метель.',
+        lyric: 'Всё, что истинно, не разобьётся, пока свет любви живёт в нас.'
+      },
+      {
+        num: 8,
+        id: 'pred-8',
+        type: 'heart',
+        x: 47,
+        y: 66,
+        track: 'Единое целое',
+        text: 'Даже если на пути встретятся крутые повороты, ты выйдешь из них сильнее — и найдёшь свою опору.',
+        lyric: 'Если жизнь нас заставит упасть, мы найдём в себе силы подняться.'
+      },
+      {
+        num: 9,
+        id: 'pred-9',
+        type: 'star',
+        x: 63,
+        y: 68,
+        track: 'Как здорово жить',
+        text: '2027-й подарит тебе море поводов для искренних улыбок. Счастье будет находить тебя само — в приятных встречах, добрых новостях и неожиданных подарках судьбы.',
+        lyric: 'Не нужно ждать календарного чуда, оно повсюду, ты только смотри!'
+      },
+      {
+        num: 10,
+        id: 'pred-10',
+        type: 'gold',
+        x: 52,
+        y: 77,
+        track: 'Как здорово жить',
+        text: 'Это год лёгкости, вдохновения и больших открытых дорог. Всё лучшее — действительно впереди!',
+        lyric: 'Как здорово жить! Просыпаться с рассветом, и знать, что лучшее всё впереди!'
+      }
+    ];
+
+    const ORNAMENT_TYPES = [
+      { id: 'gold', label: 'Золотой шар', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect x="15" y="2" width="6" height="5" rx="1.5" fill="#fde68a"/><circle cx="18" cy="20" r="13" fill="url(#gGold)"/><ellipse cx="13.5" cy="14.5" rx="3.8" ry="2.2" transform="rotate(-30 13.5 14.5)" fill="rgba(255,255,255,0.68)"/><defs><radialGradient id="gGold" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></radialGradient></defs></svg>` },
+      { id: 'ice', label: 'Ледяной шар', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect x="15" y="2" width="6" height="5" rx="1.5" fill="#e0f2fe"/><circle cx="18" cy="20" r="13" fill="url(#gIce)"/><ellipse cx="13.5" cy="14.5" rx="3.8" ry="2.2" transform="rotate(-30 13.5 14.5)" fill="rgba(255,255,255,0.82)"/><defs><radialGradient id="gIce" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></radialGradient></defs></svg>` },
+      { id: 'red', label: 'Огненный шар', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect x="15" y="2" width="6" height="5" rx="1.5" fill="#fbbf24"/><circle cx="18" cy="20" r="13" fill="url(#gRed)"/><ellipse cx="13.5" cy="14.5" rx="3.8" ry="2.2" transform="rotate(-30 13.5 14.5)" fill="rgba(255,255,255,0.62)"/><defs><radialGradient id="gRed" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fdba74"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient></defs></svg>` },
+      { id: 'neon', label: 'Неоновый шар', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect x="15" y="2" width="6" height="5" rx="1.5" fill="#e879f9"/><circle cx="18" cy="20" r="13" fill="url(#gNeon)"/><ellipse cx="13.5" cy="14.5" rx="3.8" ry="2.2" transform="rotate(-30 13.5 14.5)" fill="rgba(255,255,255,0.72)"/><defs><radialGradient id="gNeon" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#a5f3fc"/><stop offset="55%" stop-color="#d946ef"/><stop offset="100%" stop-color="#581c87"/></radialGradient></defs></svg>` },
+      { id: 'silver', label: 'Серебряный шар', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect x="15" y="2" width="6" height="5" rx="1.5" fill="#cbd5e1"/><circle cx="18" cy="20" r="13" fill="url(#gSilver)"/><ellipse cx="13.5" cy="14.5" rx="3.8" ry="2.2" transform="rotate(-30 13.5 14.5)" fill="rgba(255,255,255,0.85)"/><defs><radialGradient id="gSilver" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f8fafc"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></radialGradient></defs></svg>` },
+      { id: 'pink', label: 'Розовое золото', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect x="15" y="2" width="6" height="5" rx="1.5" fill="#fde68a"/><circle cx="18" cy="20" r="13" fill="url(#gPink)"/><ellipse cx="13.5" cy="14.5" rx="3.8" ry="2.2" transform="rotate(-30 13.5 14.5)" fill="rgba(255,255,255,0.68)"/><defs><radialGradient id="gPink" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="60%" stop-color="#f472b6"/><stop offset="100%" stop-color="#831843"/></radialGradient></defs></svg>` },
+      { id: 'purple', label: 'Фиолетовый шар', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect x="15" y="2" width="6" height="5" rx="1.5" fill="#fde68a"/><circle cx="18" cy="20" r="13" fill="url(#gPurple)"/><ellipse cx="13.5" cy="14.5" rx="3.8" ry="2.2" transform="rotate(-30 13.5 14.5)" fill="rgba(255,255,255,0.65)"/><defs><radialGradient id="gPurple" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#c084fc"/><stop offset="60%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b0764"/></radialGradient></defs></svg>` },
+      { id: 'heart', label: 'Сердечко', svg: (s=32) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><path d="M18 31 C18 31 5 22 5 13 C5 8.5 8.5 5 12.8 5 C15.2 5 17 6.3 18 8 C19 6.3 20.8 5 23.2 5 C27.5 5 31 8.5 31 13 C31 22 18 31 18 31 Z" fill="#f43f5e" stroke="#fda4af" stroke-width="1.4"/><ellipse cx="11.5" cy="11.5" rx="2.8" ry="1.8" transform="rotate(-25 11.5 11.5)" fill="rgba(255,255,255,0.55)"/></svg>` },
+      { id: 'star', label: 'Звёздочка', svg: (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><polygon points="18,3 22.4,12.5 32.8,13.6 25,20.8 27.2,31 18,25.8 8.8,31 11,20.8 3.2,13.6 13.6,12.5" fill="#fbbf24" stroke="#fef08a" stroke-width="1.4" stroke-linejoin="round"/></svg>` }
+    ];
+
+    const GARLAND_MODES = [
+      { id: 'fire-ice', label: 'Огонь и лёд', colors: ['#38bdf8', '#fb923c', '#e0f2fe', '#f472b6'] },
+      { id: 'gold', label: 'Тёплое золото', colors: ['#fef08a', '#fbbf24', '#fcd34d', '#fb923c'] },
+      { id: 'neon', label: 'Неон', colors: ['#22d3ee', '#e879f9', '#38bdf8', '#facc15'] },
+      { id: 'off', label: 'Выкл', colors: [] }
+    ];
+
+    const BULB_COORDS = [
+      { x: 146, y: 130 }, { x: 168, y: 136 }, { x: 192, y: 136 }, { x: 214, y: 130 },
+      { x: 124, y: 193 }, { x: 150, y: 201 }, { x: 180, y: 204 }, { x: 210, y: 201 }, { x: 236, y: 193 },
+      { x: 102, y: 262 }, { x: 134, y: 272 }, { x: 166, y: 276 }, { x: 198, y: 276 }, { x: 230, y: 271 }, { x: 258, y: 261 },
+      { x: 82, y: 332 }, { x: 118, y: 344 }, { x: 156, y: 350 }, { x: 196, y: 350 }, { x: 234, y: 345 }, { x: 274, y: 333 },
+      { x: 66, y: 396 }, { x: 106, y: 407 }, { x: 148, y: 413 }, { x: 190, y: 414 }, { x: 232, y: 410 }, { x: 274, y: 401 }, { x: 298, y: 394 }
+    ];
+
+    const STORAGE_KEY = 'martusya_tree_2027_v2';
+
+    let selectedType = 'gold';
+    let garlandModeIdx = 0;
+    let snowEnabled = true;
+    let userOrnaments = [];
+    let pendingCoords = null;
+    let activeUserOrnamentId = null;
+    let currentPrediction = null;
+
+    const paletteEl = document.getElementById('palette');
+    const ornamentsLayer = document.getElementById('ornamentsLayer');
+    const garlandBulbsEl = document.getElementById('garlandBulbs');
+    const garlandBtn = document.getElementById('garlandBtn');
+    const garlandText = document.getElementById('garlandText');
+    const snowBtn = document.getElementById('snowBtn');
+    const snowText = document.getElementById('snowText');
+    const openAddModalBtn = document.getElementById('openAddModalBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const randomPredictionBtn = document.getElementById('randomPredictionBtn');
+    const toastEl = document.getElementById('toast');
+
+    const predictionModal = document.getElementById('predictionModal');
+    const closePredictionModal = document.getElementById('closePredictionModal');
+    const predIcon = document.getElementById('predIcon');
+    const predNumBadge = document.getElementById('predNumBadge');
+    const predText = document.getElementById('predText');
+    const predLyric = document.getElementById('predLyric');
+    const predTrack = document.getElementById('predTrack');
+    const predListenBtn = document.getElementById('predListenBtn');
+    const predListenLabel = document.getElementById('predListenLabel');
+    const shareStoryBtn = document.getElementById('shareStoryBtn');
+    const copyPredictionBtn = document.getElementById('copyPredictionBtn');
+
+    const addModal = document.getElementById('addModal');
+    const modalPreviewIcon = document.getElementById('modalPreviewIcon');
+    const authorInput = document.getElementById('authorInput');
+    const wishInput = document.getElementById('wishInput');
+    const closeAddModal = document.getElementById('closeAddModal');
+    const cancelAddBtn = document.getElementById('cancelAddBtn');
+    const confirmAddBtn = document.getElementById('confirmAddBtn');
+
+    const viewModal = document.getElementById('viewModal');
+    const viewIcon = document.getElementById('viewIcon');
+    const viewWish = document.getElementById('viewWish');
+    const viewAuthor = document.getElementById('viewAuthor');
+    const closeViewModal = document.getElementById('closeViewModal');
+    const deleteOrnamentBtn = document.getElementById('deleteOrnamentBtn');
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.userOrnaments)) userOrnaments = parsed.userOrnaments;
+          if (typeof parsed.garlandModeIdx === 'number') garlandModeIdx = parsed.garlandModeIdx % GARLAND_MODES.length;
+        }
+      } catch (e) {
+        userOrnaments = [];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ userOrnaments, garlandModeIdx }));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('is-visible');
+      void toastEl.offsetWidth;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2600);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Не удалось скопировать автоматически');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      const lines = [];
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && i > 0) {
+          lines.push(line.trim());
+          line = words[i] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+      lines.forEach((l, idx) => ctx.fillText(l, x, y + idx * lineHeight));
+      return lines.length * lineHeight;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function generateAndShareStory(pred) {
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      const g = c.getContext('2d');
+
+      const bg = g.createLinearGradient(0, 0, 1080, 1920);
+      bg.addColorStop(0, '#050a18');
+      bg.addColorStop(0.5, '#0c1630');
+      bg.addColorStop(1, '#120a1f');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 1080, 1920);
+
+      const iceGlow = g.createRadialGradient(220, 320, 30, 220, 320, 560);
+      iceGlow.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
+      iceGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      g.fillStyle = iceGlow;
+      g.fillRect(0, 0, 1080, 1920);
+
+      const fireGlow = g.createRadialGradient(880, 1480, 30, 880, 1480, 580);
+      fireGlow.addColorStop(0, 'rgba(251, 146, 60, 0.28)');
+      fireGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      g.fillStyle = fireGlow;
+      g.fillRect(0, 0, 1080, 1920);
+
+      for (let i = 0; i < 65; i++) {
+        const sx = Math.random() * 1080;
+        const sy = Math.random() * 1920;
+        const sr = Math.random() * 4 + 1.5;
+        g.beginPath();
+        g.arc(sx, sy, sr, 0, Math.PI * 2);
+        g.fillStyle = i % 3 === 0 ? 'rgba(253, 230, 138, 0.45)' : 'rgba(224, 242, 254, 0.4)';
+        g.fill();
+      }
+
+      g.textAlign = 'center';
+      const logoGrad = g.createLinearGradient(240, 0, 840, 0);
+      logoGrad.addColorStop(0, '#e0f2fe');
+      logoGrad.addColorStop(0.5, '#fde68a');
+      logoGrad.addColorStop(1, '#fb923c');
+      g.fillStyle = logoGrad;
+      g.font = '700 84px Georgia, serif';
+      g.fillText('✦ MARTUSYA ✦', 540, 310);
+
+      g.fillStyle = 'rgba(186, 230, 253, 0.9)';
+      g.font = '600 34px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.fillText('ПРЕДСКАЗАНИЕ НА 2027 ГОД', 540, 385);
+
+      roundRect(g, 90, 480, 900, 960, 56);
+      g.fillStyle = 'rgba(12, 20, 42, 0.82)';
+      g.fill();
+      g.lineWidth = 3;
+      const borderGrad = g.createLinearGradient(90, 480, 990, 1440);
+      borderGrad.addColorStop(0, 'rgba(56, 189, 248, 0.7)');
+      borderGrad.addColorStop(0.5, 'rgba(253, 230, 138, 0.65)');
+      borderGrad.addColorStop(1, 'rgba(251, 146, 60, 0.7)');
+      g.strokeStyle = borderGrad;
+      g.stroke();
+
+      g.fillStyle = 'rgba(253, 224, 71, 0.95)';
+      g.font = '700 36px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.fillText(`ШАР № ${pred.num}`, 540, 590);
+
+      g.fillStyle = '#ffffff';
+      g.font = '600 46px -apple-system, BlinkMacSystemFont, sans-serif';
+      const predH = wrapText(g, pred.text, 540, 710, 760, 68);
+
+      const divY = 740 + predH;
+      g.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(240, divY);
+      g.lineTo(840, divY);
+      g.stroke();
+
+      g.fillStyle = '#fde68a';
+      g.font = 'italic 500 38px -apple-system, BlinkMacSystemFont, sans-serif';
+      wrapText(g, `«${pred.lyric}»`, 540, divY + 85, 760, 56);
+
+      g.fillStyle = '#7dd3fc';
+      g.font = '700 34px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.fillText(`🎵 Martusya — «${pred.track}»`, 540, 1350);
+
+      g.fillStyle = 'rgba(226, 232, 240, 0.85)';
+      g.font = '500 32px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.fillText('Получи своё предсказание на 2027 ✨', 540, 1580);
+      g.fillStyle = 'rgba(186, 230, 253, 0.85)';
+      g.font = '600 28px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.fillText('creatormusic.ru', 540, 1640);
+
+      c.toBlob(async (blob) => {
+        if (!blob) return;
+        const fileName = 'martusya-2027-story.png';
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Моё предсказание на 2027 от Martusya',
+              text: `✨ Моё предсказание на 2027 год от Martusya — трек «${pred.track}»`
+            });
+            showToast('Готово! Поделись в Stories ✨');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Карточка сохранена! Загрузи в Stories 📸');
+      }, 'image/png');
+    }
+
+    function renderPalette() {
+      paletteEl.innerHTML = '';
+      ORNAMENT_TYPES.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'palette-btn' + (item.id === selectedType ? ' is-active' : '');
+        btn.title = item.label;
+        btn.innerHTML = item.svg(26);
+        btn.addEventListener('click', () => {
+          selectedType = item.id;
+          modalPreviewIcon.innerHTML = item.svg(36);
+          renderPalette();
+        });
+        paletteEl.appendChild(btn);
+      });
+    }
+
+    function renderGarland() {
+      const mode = GARLAND_MODES[garlandModeIdx];
+      garlandText.textContent = mode.label;
+      garlandBulbsEl.innerHTML = '';
+      if (mode.id === 'off') return;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      BULB_COORDS.forEach((pt, idx) => {
+        const color = mode.colors[idx % mode.colors.length];
+        const glow = document.createElementNS(ns, 'circle');
+        glow.setAttribute('cx', pt.x);
+        glow.setAttribute('cy', pt.y);
+        glow.setAttribute('r', '8');
+        glow.setAttribute('fill', color);
+        glow.setAttribute('opacity', '0.28');
+        glow.classList.add('garland-bulb');
+        glow.style.animationDelay = `${(idx * 0.16) % 2.1}s`;
+        garlandBulbsEl.appendChild(glow);
+
+        const bulb = document.createElementNS(ns, 'circle');
+        bulb.setAttribute('cx', pt.x);
+        bulb.setAttribute('cy', pt.y);
+        bulb.setAttribute('r', '3.4');
+        bulb.setAttribute('fill', color);
+        bulb.classList.add('garland-bulb');
+        bulb.style.animationDelay = `${(idx * 0.16) % 2.1}s`;
+        garlandBulbsEl.appendChild(bulb);
+      });
+    }
+
+    function renderOrnaments() {
+      ornamentsLayer.innerHTML = '';
+
+      PREDICTIONS.forEach((pred, index) => {
+        const def = ORNAMENT_TYPES.find((t) => t.id === pred.type) || ORNAMENT_TYPES[0];
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'ornament-item ornament-prediction';
+        el.style.left = `${pred.x}%`;
+        el.style.top = `${pred.y}%`;
+        el.style.animationDelay = `0s, ${(index * 0.3) % 2}s, ${(index * 0.4) % 3}s`;
+        el.setAttribute('aria-label', `Шар ${pred.num}: предсказание 2027`);
+        el.innerHTML = `${def.svg(36)}<span class="pred-num-badge">${pred.num}</span>`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPredictionModal(pred);
+        });
+        ornamentsLayer.appendChild(el);
+      });
+
+      userOrnaments.forEach((orn) => {
+        const def = ORNAMENT_TYPES.find((t) => t.id === orn.type) || ORNAMENT_TYPES[0];
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'ornament-item';
+        el.style.left = `${orn.x}%`;
+        el.style.top = `${orn.y}%`;
+        el.innerHTML = def.svg(26);
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openViewModal(orn);
+        });
+        ornamentsLayer.appendChild(el);
+      });
+    }
+
+    function openPredictionModal(pred) {
+      currentPrediction = pred;
+      const def = ORNAMENT_TYPES.find((t) => t.id === pred.type) || ORNAMENT_TYPES[0];
+      predIcon.innerHTML = def.svg(54);
+      predNumBadge.textContent = pred.num;
+      predText.textContent = pred.text;
+      predLyric.textContent = `«${pred.lyric}»`;
+      predTrack.textContent = `Martusya — «${pred.track}»`;
+      predListenBtn.href = TRACK_LINKS[pred.track] || '#';
+      predListenLabel.textContent = `Послушать трек «${pred.track}»`;
+      predictionModal.classList.add('is-open');
+    }
+
+    function closePrediction() {
+      predictionModal.classList.remove('is-open');
+      currentPrediction = null;
+    }
+
+    closePredictionModal.addEventListener('click', closePrediction);
+    predictionModal.addEventListener('click', (e) => {
+      if (e.target === predictionModal) closePrediction();
+    });
+
+    shareStoryBtn.addEventListener('click', () => {
+      if (currentPrediction) generateAndShareStory(currentPrediction);
+    });
+
+    copyPredictionBtn.addEventListener('click', () => {
+      if (!currentPrediction) return;
+      const textToCopy =
+        `✨ Моё предсказание на 2027 год от Martusya (шар №${currentPrediction.num}):\n` +
+        `${currentPrediction.text}\n\n` +
+        `🎵 «${currentPrediction.lyric}»\n` +
+        `Трек: Martusya — «${currentPrediction.track}»\n` +
+        `Слушать: ${TRACK_LINKS[currentPrediction.track]}`;
+      copyTextFallback(textToCopy, 'Текст предсказания скопирован 📋');
+    });
+
+    randomPredictionBtn.addEventListener('click', () => {
+      const randomPred = PREDICTIONS[Math.floor(Math.random() * PREDICTIONS.length)];
+      openPredictionModal(randomPred);
+    });
+
+    function openAddAt(coords) {
+      pendingCoords = coords;
+      const def = ORNAMENT_TYPES.find((t) => t.id === selectedType) || ORNAMENT_TYPES[0];
+      modalPreviewIcon.innerHTML = def.svg(36);
+      authorInput.value = '';
+      wishInput.value = '';
+      renderPalette();
+      addModal.classList.add('is-open');
+    }
+
+    openAddModalBtn.addEventListener('click', () => {
+      const rx = 30 + Math.random() * 40;
+      const ry = 42 + Math.random() * 34;
+      openAddAt({ x: Math.round(rx * 10) / 10, y: Math.round(ry * 10) / 10 });
+    });
+
+    ornamentsLayer.addEventListener('click', (e) => {
+      const rect = ornamentsLayer.getBoundingClientRect();
+      const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+      const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+      if (yPct < 14 || yPct > 84) return;
+      const halfWidth = 8 + ((yPct - 14) / 70) * 35;
+      if (Math.abs(xPct - 50) > halfWidth) return;
+      openAddAt({ x: Math.round(xPct * 10) / 10, y: Math.round(yPct * 10) / 10 });
+    });
+
+    function closeAdd() {
+      addModal.classList.remove('is-open');
+      pendingCoords = null;
+    }
+    closeAddModal.addEventListener('click', closeAdd);
+    cancelAddBtn.addEventListener('click', closeAdd);
+    addModal.addEventListener('click', (e) => { if (e.target === addModal) closeAdd(); });
+
+    confirmAddBtn.addEventListener('click', () => {
+      if (!pendingCoords) return;
+      userOrnaments.push({
+        id: 'usr-' + Date.now(),
+        type: selectedType,
+        x: pendingCoords.x,
+        y: pendingCoords.y,
+        author: authorInput.value.trim(),
+        wish: wishInput.value.trim()
+      });
+      saveState();
+      renderOrnaments();
+      closeAdd();
+      showToast('Твой шар на ёлке! ✨');
+    });
+
+    function openViewModal(orn) {
+      activeUserOrnamentId = orn.id;
+      const def = ORNAMENT_TYPES.find((t) => t.id === orn.type) || ORNAMENT_TYPES[0];
+      viewIcon.innerHTML = def.svg(54);
+      viewWish.textContent = orn.wish || 'Пусть 2027 год будет самым ярким! ✨';
+      viewAuthor.textContent = orn.author ? `— ${orn.author}` : '— Гость ёлки';
+      viewModal.classList.add('is-open');
+    }
+    function closeView() {
+      viewModal.classList.remove('is-open');
+      activeUserOrnamentId = null;
+    }
+    closeViewModal.addEventListener('click', closeView);
+    viewModal.addEventListener('click', (e) => { if (e.target === viewModal) closeView(); });
+    deleteOrnamentBtn.addEventListener('click', () => {
+      if (!activeUserOrnamentId) return;
+      userOrnaments = userOrnaments.filter((o) => o.id !== activeUserOrnamentId);
+      saveState();
+      renderOrnaments();
+      closeView();
+      showToast('Шар снят');
+    });
+
+    garlandBtn.addEventListener('click', () => {
+      garlandModeIdx = (garlandModeIdx + 1) % GARLAND_MODES.length;
+      renderGarland();
+      saveState();
+      showToast(`Гирлянда: ${GARLAND_MODES[garlandModeIdx].label}`);
+    });
+
+    snowBtn.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      snowText.textContent = snowEnabled ? 'Вкл' : 'Выкл';
+      showToast(snowEnabled ? 'Снегопад включён ❄️' : 'Снегопад выключен');
+    });
+
+    shareBtn.addEventListener('click', () => {
+      copyTextFallback(window.location.href, 'Ссылка скопирована! Отправь друзьям 🔗');
+    });
+
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 10500));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        speed: Math.random() * 0.9 + 0.3,
+        drift: Math.random() * 0.45 - 0.225,
+        alpha: Math.random() * 0.6 + 0.22
+      }));
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        flakes.forEach((f) => {
+          f.y += f.speed;
+          f.x += f.drift + Math.sin(f.y * 0.01) * 0.22;
+          if (f.y > canvas.height + 5) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 5) f.x = -5;
+          if (f.x < -5) f.x = canvas.width + 5;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+          ctx.fill();
+        });
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    window.addEventListener('resize', resizeSnow);
+
+    window.onload = function () {
+      loadState();
+      renderPalette();
+      renderGarland();
+      renderOrnaments();
+      resizeSnow();
+      animateSnow();
+    };
+  </script>
+</body>
+</html>
